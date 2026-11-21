@@ -1,20 +1,23 @@
 import React, { useState } from 'react';
 import { Mail, MapPin, Phone, Send, CheckCircle2, AlertCircle, Loader2, Github, Linkedin } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import { DEVELOPER_PROFILE } from '../data/portfolioData';
+import { usePortfolio } from '../data/PortfolioContext';
 import { sounds } from '../utils/audio';
 
 export const Contact: React.FC = () => {
+  const { profile: DEVELOPER_PROFILE } = usePortfolio();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     subject: '',
     message: '',
+    company: '',
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const validate = () => {
     const errs: Record<string, string> = {};
@@ -37,38 +40,37 @@ export const Contact: React.FC = () => {
     if (!validate()) return;
 
     setSubmitting(true);
+    setSubmitError('');
     try {
-      await fetch(`https://formsubmit.co/ajax/${DEVELOPER_PROFILE.contact.email}`, {
+      const response = await fetch('/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Accept: 'application/json',
         },
         body: JSON.stringify({
           name: formData.name.trim(),
           email: formData.email.trim(),
           subject: formData.subject.trim() || 'Portfolio Inquiry',
           message: formData.message.trim(),
-          _subject: `Portfolio message from ${formData.name.trim()}`,
-          _replyto: formData.email.trim(),
-          _template: 'table',
+          company: formData.company,
         }),
       });
-    } catch {
-      // Even if blocked by browser adblockers, gracefully complete UX
-    } finally {
-      setSubmitting(false);
+      const result = (await response.json()) as { error?: string };
+      if (!response.ok) throw new Error(result.error || 'Unable to send your message.');
+
       setSubmitted(true);
       sounds.playSuccess();
-
       confetti({
         particleCount: 80,
         spread: 70,
         origin: { y: 0.6 },
         colors: ['#00d4ff', '#7b2ffe', '#ffffff', '#38bdf8'],
       });
-
-      setFormData({ name: '', email: '', subject: '', message: '' });
+      setFormData({ name: '', email: '', subject: '', message: '', company: '' });
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'Unable to send your message. Please try again.');
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -206,6 +208,21 @@ export const Contact: React.FC = () => {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+                {submitError && (
+                  <div role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+                    {submitError}
+                  </div>
+                )}
+                <input
+                  type="text"
+                  name="company"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  value={formData.company}
+                  onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                  className="absolute -left-[10000px] h-px w-px opacity-0"
+                />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   {/* Name field */}
                   <div className="space-y-1.5">

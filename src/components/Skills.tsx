@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Code,
@@ -25,8 +25,9 @@ import {
   Gauge,
   LucideIcon,
 } from 'lucide-react';
-import { SKILL_CATEGORIES, TECH_MARQUEE } from '../data/portfolioData';
+import { TECH_MARQUEE } from '../data/portfolioData';
 import { sounds } from '../utils/audio';
+import { usePortfolio } from '../data/PortfolioContext';
 
 const iconMap: Record<string, LucideIcon> = {
   Code,
@@ -54,10 +55,26 @@ const iconMap: Record<string, LucideIcon> = {
 };
 
 export const Skills: React.FC = () => {
-  const [activeTab, setActiveTab] = useState(SKILL_CATEGORIES[0].id);
+  const { skills: SKILL_CATEGORIES } = usePortfolio();
+  const [activeTab, setActiveTab] = useState(SKILL_CATEGORIES[0]?.id || '');
 
   const activeCategory =
     SKILL_CATEGORIES.find((cat) => cat.id === activeTab) || SKILL_CATEGORIES[0];
+
+  useEffect(() => {
+    if (!SKILL_CATEGORIES.some((category) => category.id === activeTab)) {
+      setActiveTab(SKILL_CATEGORIES[0]?.id || '');
+    }
+  }, [activeTab, SKILL_CATEGORIES]);
+
+  if (!activeCategory) {
+    return (
+      <section id="skills" className="relative py-28 px-6 md:px-12 max-w-7xl mx-auto">
+        <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white">Technical Arsenal &amp; Tooling</h2>
+        <p className="mt-4 text-sm text-slate-400">Skills will appear here soon.</p>
+      </section>
+    );
+  }
 
   return (
     <section id="skills" className="relative py-28 px-6 md:px-12 max-w-7xl mx-auto">

@@ -1,7 +1,7 @@
 import React, { Suspense, lazy, useState, useEffect } from 'react';
 import { ArrowDown, Github, Linkedin, Twitter, Mail, FileText, ChevronRight, Download } from 'lucide-react';
 import { motion } from 'motion/react';
-import { DEVELOPER_PROFILE } from '../data/portfolioData';
+import { usePortfolio } from '../data/PortfolioContext';
 import { sounds } from '../utils/audio';
 
 const HeroThreeCanvas = lazy(() =>
@@ -15,6 +15,7 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ onExploreClick, onOpenResume, onContactClick }) => {
+  const { profile: DEVELOPER_PROFILE, resumeUrl, projects: PROJECTS } = usePortfolio();
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
@@ -65,7 +66,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick, onOpenResume, onCont
           className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-cyan-300 mb-8 backdrop-blur-md"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-          <span>Full Stack MERN Developer · Lahore, Pakistan</span>
+          <span>{DEVELOPER_PROFILE.title} · {DEVELOPER_PROFILE.contact.shortLocation}</span>
         </motion.div>
 
         {/* Large Bold Heading */}
@@ -119,7 +120,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick, onOpenResume, onCont
             className="group relative px-7 py-3.5 rounded-xl bg-linear-to-r from-cyan-500 to-indigo-600 text-white font-semibold text-sm shadow-[0_0_25px_rgba(0,212,255,0.4)] hover:shadow-[0_0_40px_rgba(0,212,255,0.7)] hover:scale-[1.02] active:scale-95 transition-all flex items-center gap-2 overflow-hidden"
           >
             <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
-            <span className="relative z-10">View My 11+ Projects</span>
+            <span className="relative z-10">View My {PROJECTS.length}+ Projects</span>
             <ChevronRight size={16} className="relative z-10 transition-transform group-hover:translate-x-1" />
           </button>
 
@@ -138,7 +139,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick, onOpenResume, onCont
 
           {/* Direct PDF Download */}
           <a
-            href={DEVELOPER_PROFILE.cvPdfUrl}
+            href={resumeUrl}
             download="CV.pdf"
             onClick={() => sounds.playClick()}
             onMouseEnter={() => sounds.playHover()}

@@ -18,7 +18,8 @@ import {
   Share2,
   LucideIcon,
 } from 'lucide-react';
-import { DEVELOPER_PROFILE, TIMELINE_EXPERIENCE, SERVICES } from '../data/portfolioData';
+import { SERVICES } from '../data/portfolioData';
+import { usePortfolio } from '../data/PortfolioContext';
 import { sounds } from '../utils/audio';
 
 const serviceIconMap: Record<string, LucideIcon> = {
@@ -31,6 +32,12 @@ const serviceIconMap: Record<string, LucideIcon> = {
 };
 
 export const About: React.FC = () => {
+  const { profile: DEVELOPER_PROFILE, experience: TIMELINE_EXPERIENCE, projects: PROJECTS } = usePortfolio();
+  const stats = DEVELOPER_PROFILE.stats.map((stat) =>
+    stat.label.toLowerCase().includes('projects')
+      ? { ...stat, value: PROJECTS.length }
+      : stat,
+  );
   const [expandedBio, setExpandedBio] = useState(false);
   const [photoTilt, setPhotoTilt] = useState({ rotateX: 0, rotateY: 0 });
   const photoRef = useRef<HTMLDivElement>(null);
@@ -70,7 +77,7 @@ export const About: React.FC = () => {
           <span>Who I Am</span>
         </div>
         <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white">
-          About <span className="text-gradient">Gull Abbas</span>
+          About <span className="text-gradient">{DEVELOPER_PROFILE.name}</span>
         </h2>
       </div>
 
@@ -130,7 +137,7 @@ export const About: React.FC = () => {
         <div className="lg:col-span-7 flex flex-col justify-center space-y-6">
           <div className="space-y-4 text-slate-300 text-base sm:text-lg leading-relaxed">
             <h3 className="font-display text-2xl font-bold text-white">
-              Full Stack MERN & Frontend Developer Crafting Modern Web Experiences
+              {DEVELOPER_PROFILE.title}
             </h3>
             <p className="font-light text-slate-200">{DEVELOPER_PROFILE.bio}</p>
             <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
@@ -216,7 +223,7 @@ export const About: React.FC = () => {
 
       {/* Key Metrics / Stat Counters */}
       <div ref={statsRef} className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-28">
-        {DEVELOPER_PROFILE.stats.map((stat, idx) => (
+        {stats.map((stat, idx) => (
           <div
             key={idx}
             className="glass-panel p-6 rounded-2xl hover:border-cyan-500/30 transition-all hover:-translate-y-1 group"

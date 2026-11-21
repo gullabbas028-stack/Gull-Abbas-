@@ -12,8 +12,11 @@ import { Footer } from './components/Footer';
 import { ResumeModal } from './components/ResumeModal';
 import { SecretTerminalModal } from './components/SecretTerminalModal';
 import { sounds } from './utils/audio';
+import { PortfolioProvider } from './data/PortfolioContext';
+import { AdminDashboard } from './admin/AdminDashboard';
+import { AdminLogin } from './admin/AdminLogin';
 
-export default function App() {
+function PortfolioSite() {
   const [loading, setLoading] = useState(true);
   const [activeSection, setActiveSection] = useState('hero');
   const [currentTheme, setCurrentTheme] = useState('cyan');
@@ -154,5 +157,17 @@ export default function App() {
         onClose={() => setIsTerminalOpen(false)}
       />
     </div>
+  );
+}
+
+export default function App() {
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (path === '/admin/login') return <AdminLogin />;
+  if (path === '/admin' || path === '/admin/dashboard') return <AdminDashboard />;
+  if (path.startsWith('/admin/')) return <AdminLogin />;
+  return (
+    <PortfolioProvider>
+      <PortfolioSite />
+    </PortfolioProvider>
   );
 }

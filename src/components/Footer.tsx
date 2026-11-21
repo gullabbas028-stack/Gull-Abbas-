@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowUp, Github, Linkedin, Twitter, Mail, Terminal, Download } from 'lucide-react';
-import { DEVELOPER_PROFILE } from '../data/portfolioData';
 import { sounds } from '../utils/audio';
+import { usePortfolio } from '../data/PortfolioContext';
 
 interface FooterProps {
   onNavigate: (sectionId: string) => void;
@@ -14,6 +14,7 @@ export const Footer: React.FC<FooterProps> = ({
   onOpenResume,
   onTriggerEasterEgg,
 }) => {
+  const { profile: DEVELOPER_PROFILE, resumeUrl } = usePortfolio();
   const [timeStr, setTimeStr] = useState('');
 
   useEffect(() => {
@@ -107,7 +108,7 @@ export const Footer: React.FC<FooterProps> = ({
                 Inspect Interactive CV
               </button>
               <a
-                href={DEVELOPER_PROFILE.cvPdfUrl}
+                href={resumeUrl}
                 download="Gull_Abbas_CV.pdf"
                 onClick={() => sounds.playClick()}
                 className="hover:text-cyan-400 transition-colors flex items-center gap-2 text-slate-300"
@@ -165,14 +166,22 @@ export const Footer: React.FC<FooterProps> = ({
             © {new Date().getFullYear()} Gull Abbas. Built with React & ❤️ in Lahore, Pakistan.
           </div>
 
-          <button
-            onClick={scrollToTop}
-            className="flex items-center gap-2 hover:text-cyan-400 transition-colors p-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/5"
-            aria-label="Scroll back to top"
-          >
-            <span>Back to Top</span>
-            <ArrowUp size={14} className="text-cyan-400" />
-          </button>
+          <div className="flex items-center gap-2">
+            <a
+              href="/admin/login"
+              className="rounded-lg border border-white/10 px-3 py-2 text-[11px] text-slate-500 transition-colors hover:border-cyan-400/30 hover:text-cyan-300"
+            >
+              Admin
+            </a>
+            <button
+              onClick={scrollToTop}
+              className="flex items-center gap-2 hover:text-cyan-400 transition-colors p-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/5"
+              aria-label="Scroll back to top"
+            >
+              <span>Back to Top</span>
+              <ArrowUp size={14} className="text-cyan-400" />
+            </button>
+          </div>
         </div>
       </div>
     </footer>

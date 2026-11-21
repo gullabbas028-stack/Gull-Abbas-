@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { X, Download, Printer, FileText, Image as ImageIcon, ExternalLink } from 'lucide-react';
-import { DEVELOPER_PROFILE, TIMELINE_EXPERIENCE, SKILL_CATEGORIES, PROJECTS } from '../data/portfolioData';
 import { sounds } from '../utils/audio';
+import { usePortfolio } from '../data/PortfolioContext';
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -10,6 +10,7 @@ interface ResumeModalProps {
 }
 
 export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
+  const { profile: DEVELOPER_PROFILE, projects: PROJECTS, skills: SKILL_CATEGORIES, experience: TIMELINE_EXPERIENCE, resumeUrl } = usePortfolio();
   const [viewMode, setViewMode] = useState<'interactive' | 'original'>('interactive');
 
   if (!isOpen) return null;
@@ -40,7 +41,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
           <div className="flex items-center gap-3">
             <span className="w-2.5 h-2.5 rounded-full bg-cyan-400" />
             <span className="font-mono text-xs uppercase tracking-widest text-cyan-300">
-              Gull Abbas — Curriculum Vitae
+            {DEVELOPER_PROFILE.name} — Curriculum Vitae
             </span>
           </div>
 
@@ -86,7 +87,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             </button>
 
             <a
-              href={DEVELOPER_PROFILE.cvPdfUrl}
+              href={resumeUrl}
               download="Gull_Abbas_CV.pdf"
               onClick={() => sounds.playClick()}
               className="px-3.5 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500 text-cyan-300 hover:text-black border border-cyan-500/30 text-xs font-mono font-semibold uppercase tracking-wider transition-colors flex items-center gap-2"

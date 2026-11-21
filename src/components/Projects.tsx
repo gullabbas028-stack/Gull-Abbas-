@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ExternalLink, Github, Sparkles, ArrowUpRight, X, CheckCircle2 } from 'lucide-react';
-import { PROJECTS, DEVELOPER_PROFILE } from '../data/portfolioData';
 import { Project } from '../types';
 import { sounds } from '../utils/audio';
+import { usePortfolio } from '../data/PortfolioContext';
 
 export const Projects: React.FC = () => {
+  const { projects: PROJECTS, profile: DEVELOPER_PROFILE } = usePortfolio();
   const [activeFilter, setActiveFilter] = useState<'all' | 'ecommerce' | 'food' | 'webapp' | 'automation'>('all');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
@@ -23,6 +24,16 @@ export const Projects: React.FC = () => {
     { id: 'webapp', label: 'Web Apps & Portals' },
     { id: 'automation', label: 'CI/CD & Automation' },
   ];
+
+  if (PROJECTS.length === 0) {
+    return (
+      <section id="projects" className="relative py-28 px-6 md:px-12 max-w-7xl mx-auto">
+        <div className="mb-5 text-xs font-mono uppercase tracking-widest text-cyan-400">What I’ve Built</div>
+        <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white">My <span className="text-gradient">Projects</span></h2>
+        <p className="mt-4 text-sm text-slate-400">Projects will appear here soon.</p>
+      </section>
+    );
+  }
 
   const handleOpenModal = (project: Project) => {
     sounds.playClick();

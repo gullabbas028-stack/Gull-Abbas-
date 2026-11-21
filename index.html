@@ -1,8 +1,20 @@
 <!doctype html>
 <html lang="en" class="scroll-smooth">
   <head>
-<link rel="stylesheet" href="https://chatzy-kb-store.s3.amazonaws.com/icons/5ab07987-b5db-477c-82ff-1287e0883acb"/>
-<script src="https://chatzy-kb-store.s3.amazonaws.com/icons/56706cc4-b3ba-4eba-9610-f2fb07008a5c" id="7fc2864a-0553-4b28-8eba-87dc4cb3c9da" class="chatzy_widget_script" defer></script>
+    <script>
+      if (!window.location.pathname.startsWith('/admin')) {
+        const chatStyles = document.createElement('link');
+        chatStyles.rel = 'stylesheet';
+        chatStyles.href = 'https://chatzy-kb-store.s3.amazonaws.com/icons/5ab07987-b5db-477c-82ff-1287e0883acb';
+        document.head.appendChild(chatStyles);
+        const chatWidget = document.createElement('script');
+        chatWidget.src = 'https://chatzy-kb-store.s3.amazonaws.com/icons/56706cc4-b3ba-4eba-9610-f2fb07008a5c';
+        chatWidget.id = '7fc2864a-0553-4b28-8eba-87dc4cb3c9da';
+        chatWidget.className = 'chatzy_widget_script';
+        chatWidget.defer = true;
+        document.head.appendChild(chatWidget);
+      }
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gull Abbas | Full-Stack MERN Developer </title>
